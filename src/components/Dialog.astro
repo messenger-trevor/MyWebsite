@@ -1,0 +1,53 @@
+---
+// Native <dialog> wearing the window chrome. Opened by scripts/dialogs.ts.
+interface Props { id: string; title: string; label: string; narrow?: boolean; status?: string }
+const { id, title, label, narrow = false, status } = Astro.props;
+---
+<dialog id={id} class:list={["dlg", { "dlg--narrow": narrow }]} aria-label={label} data-dialog data-dialog-status={status}>
+  <div class="dlg__box" data-dlg-frame>
+    <div class="dlg__bar">
+      <span class="box-square" aria-hidden="true"></span>
+      <span class="dlg__title">{title}</span>
+      <button class="win__ctl" type="button" data-dialog-close aria-label={`Close ${label}`}>
+        <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 2L10 10M10 2L2 10" stroke="currentColor" stroke-width="1.8" fill="none" /></svg>
+      </button>
+    </div>
+    <div class="dlg__content" data-dlg-content>
+      <slot />
+    </div>
+  </div>
+</dialog>
+<style is:global>
+  .dlg {
+    width: calc(100% - 32px);
+    max-width: 760px;
+    max-height: calc(100% - 48px);
+    padding: 0;
+    margin: auto;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    overflow: visible;
+  }
+  .dlg--narrow { max-width: 380px; }
+  .dlg::backdrop { background: rgba(42, 42, 42, 0.28); }
+  .dlg__box {
+    max-height: calc(100vh - 48px);
+    overflow: auto;
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    box-shadow: 6px 6px 0 var(--line);
+  }
+  .dlg__bar {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 4px 4px 12px;
+    background: var(--desk);
+    border-bottom: 1px solid var(--line);
+  }
+  .dlg__title { flex-grow: 1; font-family: var(--font-mono); font-size: 13px; }
+</style>

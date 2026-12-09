@@ -1,0 +1,48 @@
+---
+import Window from "../layouts/Window.astro";
+import ShapeButton from "../components/ShapeButton.astro";
+import ComposeForm from "../components/ComposeForm.astro";
+import Dialog from "../components/Dialog.astro";
+import { site } from "../data/site";
+---
+<Window title="Contact" current="contact">
+  <div class="contact page-pad">
+    <div class="contact__intro">
+      <h1 class="display page-title">New message</h1>
+      <p class="contact__text">Projects, roles, or a quick hello. Messages go straight to my inbox.</p>
+      <div class="btn-row">
+        <ShapeButton href={site.github} variant="secondary" glyph="sq" rel="me noopener">GitHub</ShapeButton>
+        <ShapeButton href={site.linkedin} variant="secondary" glyph="x" rel="me noopener">LinkedIn</ShapeButton>
+      </div>
+    </div>
+    <div class="contact__form"><ComposeForm /></div>
+  </div>
+
+  <Dialog slot="dialogs" id="dlg-confirm-send" title="Save" label="Confirm send" narrow>
+    <div class="confirm">
+      <div class="confirm__msg">
+        <svg aria-hidden="true" width="36" height="44" viewBox="0 0 36 44"><path d="M2 2H26L34 10V42H2Z" fill="#E0DBD2" stroke="#6E6A64" stroke-width="1.5" /><path d="M8 30H28M8 35H22" stroke="#8F8A82" stroke-width="2" /></svg>
+        <p>Save message to Trevor’s inbox?</p>
+      </div>
+      <div class="confirm__actions">
+        <button class="btn btn--secondary confirm__yes" type="button" data-confirm-yes autofocus>Yes</button>
+        <button class="btn btn--secondary confirm__no" type="button" data-dialog-close>No</button>
+      </div>
+    </div>
+  </Dialog>
+</Window>
+<style>
+  .contact { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+  .contact__intro { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .contact__text { margin: 0; font-size: 16px; line-height: 1.6; color: var(--ink-soft); max-width: 380px; }
+  .contact__form { flex: 999 1 420px; min-width: 0; }
+  .contact__intro .btn { min-width: 124px; }
+</style>
+<style is:global>
+  .confirm { padding: 20px; display: flex; flex-direction: column; gap: 18px; }
+  .confirm__msg { display: flex; gap: 14px; align-items: center; }
+  .confirm__msg p { margin: 0; font-size: 15px; line-height: 1.45; }
+  .confirm__actions { display: flex; justify-content: flex-end; gap: 10px; }
+  .confirm__actions .btn { min-width: 96px; justify-content: center; }
+  .confirm__yes { border: 2px solid var(--ink); }
+</style>

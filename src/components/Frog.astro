@@ -1,0 +1,78 @@
+---
+// Original 18 x 14 side-view pixel frog (build spec, section 3).
+// Rendered as crisp SVG rects; `cell` is screen pixels per sprite pixel.
+interface Props {
+  variant?: "teal" | "pink" | "blue" | "red";
+  cell?: number;
+  flip?: boolean;
+  /** Pupil follows the pointer (see scripts/frog-eye.ts). */
+  watch?: boolean;
+  class?: string;
+}
+const { variant = "teal", cell = 2, flip = false, watch = false, class: cls } = Astro.props;
+
+const base = [
+  "...........DDD....",
+  "..........DWWWD...",
+  "..........DWWWD...",
+  "........DDDWWWDDD.",
+  "......DDBBBDDDBBBD",
+  "....DDBBBBBBBBBBBD",
+  "...DBBBBBBBBBBDDD.",
+  "..DBBBBBBBBBBDLLLD",
+  ".DBBBBDDDBBBDLLLD.",
+  ".DBBBDBBBDBBDLLD..",
+  "DBBBDBBBBBDBDLLD..",
+  "DBBBDBBBBBDDKKLD..",
+  "DBBBBDDBBDDKKKKD..",
+  "DDDDDDDDDDDDDDDDD.",
+];
+const marks: Record<string, [number, number, string][]> = {
+  teal: [],
+  pink: [[5, 14, "C"], [5, 15, "C"]],
+  blue: [[5, 6, "S"], [5, 9, "S"], [6, 4, "S"], [6, 8, "S"], [7, 11, "S"], [10, 2, "S"]],
+  red: [[5, 7, "S"], [5, 11, "S"], [7, 4, "S"], [7, 9, "S"], [10, 7, "S"], [11, 2, "S"]],
+};
+const palettes: Record<string, Record<string, string>> = {
+  teal: { B: "#7EC8B0", D: "#2F6E5C", L: "#E3F3EC", S: "#2F6E5C", C: "#7EC8B0", K: "#2F6E5C" },
+  pink: { B: "#E8A3BC", D: "#8E3D5C", L: "#FBE6EE", S: "#8E3D5C", C: "#D06F94", K: "#8E3D5C" },
+  blue: { B: "#8EA7E8", D: "#2E3F8F", L: "#E1E8FB", S: "#5A73C4", C: "#8EA7E8", K: "#2E3F8F" },
+  red: { B: "#E07474", D: "#7E2525", L: "#F9DDD0", S: "#A33A3A", C: "#E07474", K: "#7E2525" },
+};
+const pal = { ...palettes[variant], W: "#F7F4EE" };
+const grid = base.map((r) => r.split(""));
+for (const [r, c, ch] of marks[variant]) grid[r][c] = ch;
+
+// Run-length encode each row into rects.
+const rects: { x: number; y: number; w: number; fill: string }[] = [];
+grid.forEach((row, y) => {
+  let x = 0;
+  while (x < row.length) {
+    const ch = row[x];
+    let w = 1;
+    while (x + w < row.length && row[x + w] === ch) w++;
+    if (ch !== ".") rects.push({ x, y, w, fill: pal[ch] });
+    x += w;
+  }
+});
+const w = cell * 18;
+const h = cell * 14;
+---
+<svg
+  class:list={["frog", cls]}
+  aria-hidden="true"
+  width={w}
+  height={h}
+  viewBox="0 0 18 14"
+  shape-rendering="crispEdges"
+  style={flip ? "transform: scaleX(-1)" : undefined}
+  data-frog-watch={watch ? "" : undefined}
+  data-frog-flip={flip ? "" : undefined}
+>
+  {rects.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" fill={r.fill} />)}
+  <rect data-frog-eye x="11" y="1" width="3" height="3" fill="none" />
+  <rect data-frog-pupil x="12" y="2" width="2" height="2" fill="#1E1E1E" />
+</svg>
+<style>
+  .frog { display: block; flex-shrink: 0; }
+</style>

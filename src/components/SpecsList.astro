@@ -1,0 +1,7 @@
+---
+interface Props { specs: { label: string; value: string }[]; class?: string }
+const { specs, class: cls } = Astro.props;
+---
+<dl class:list={["spec-grid", cls]}>
+  {specs.map((s) => (<><dt>{s.label}</dt><dd>{s.value}</dd></>))}
+</dl>

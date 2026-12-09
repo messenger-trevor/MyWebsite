@@ -1,0 +1,66 @@
+---
+const sources = ["Monday board", "ClickUp task", "Jira ticket", "Email", "Meeting request"];
+const fields = ["Request", "Requirements", "Files", "Transcripts"];
+const stories = ["var(--blue)", "var(--pink)", "var(--teal)"];
+---
+<figure class="flow">
+  <div class="flow__stage">
+    <div class="flow__col">
+      <span class="mono flow__label">Before: 5 ways in</span>
+      <ul class="flow__list">
+        {sources.map((s) => <li class="flow__chip">{s}</li>)}
+      </ul>
+    </div>
+    <span class="flow__arrow" aria-hidden="true">→</span>
+    <div class="flow__form">
+      <div class="flow__form-bar mono">One intake form</div>
+      <ul class="flow__fields">
+        {fields.map((f) => <li><span class="mono flow__field-label">{f}</span><span class="flow__field" aria-hidden="true"></span></li>)}
+      </ul>
+    </div>
+    <span class="flow__arrow" aria-hidden="true">→</span>
+    <div class="flow__box">
+      <span class="mono flow__label">Leadership review</span>
+      <span class="flow__btn flow__btn--dark">Approve</span>
+      <span class="flow__btn">Decline</span>
+    </div>
+    <span class="flow__arrow" aria-hidden="true">→</span>
+    <div class="flow__box flow__box--sprint">
+      <span class="mono flow__label">Team sprint</span>
+      {stories.map((c) => <span class="flow__story"><span class="flow__stripe" style={`background:${c}`} aria-hidden="true"></span>Scoped story</span>)}
+    </div>
+  </div>
+  <figcaption class="flow__caption">One way in: every request carries its own context, and nothing reaches a sprint without leadership approval.</figcaption>
+</figure>
+<style>
+  .flow { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .flow__stage {
+    border: 1px solid var(--line);
+    background: var(--stage);
+    box-shadow: 3px 3px 0 var(--shadow);
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+  .flow__col { display: flex; flex-direction: column; gap: 6px; }
+  .flow__label { color: var(--muted); }
+  .flow__list, .flow__fields { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .flow__chip { padding: 6px 10px; background: var(--paper); border: 1px solid var(--line); font-size: 13px; }
+  .flow__arrow { font-family: var(--font-mono); font-size: 22px; color: var(--ink-soft); }
+  .flow__form { width: 200px; border: 1px solid var(--ink-soft); background: var(--paper); }
+  .flow__form-bar { padding: 5px 10px; background: var(--desk); border-bottom: 1px solid var(--ink-soft); font-size: 11px; }
+  .flow__fields { padding: 10px; gap: 8px; }
+  .flow__fields li { display: flex; flex-direction: column; gap: 3px; }
+  .flow__field-label { font-size: 10px; color: var(--muted); }
+  .flow__field { height: 8px; background: var(--desk); }
+  .flow__box { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--ink-soft); background: var(--paper); }
+  .flow__box--sprint { min-width: 150px; gap: 6px; }
+  .flow__btn { padding: 5px 10px; border: 1px solid var(--line-strong); font-size: 12px; font-weight: 600; }
+  .flow__btn--dark { background: var(--ink-soft); color: var(--paper); border-color: var(--ink-soft); }
+  .flow__story { display: flex; gap: 6px; align-items: center; font-size: 12px; }
+  .flow__stripe { width: 4px; height: 16px; }
+  .flow__caption { font-size: 13px; line-height: 1.45; color: var(--ink-soft); }
+</style>

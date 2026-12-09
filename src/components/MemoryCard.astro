@@ -1,0 +1,27 @@
+---
+import { getCollection } from "astro:content";
+import { site } from "../data/site";
+const count = (await getCollection("projects")).length;
+const pad = (n: number) => String(n).padStart(2, "0");
+const blocks = Array.from({ length: site.memoryBlocks }, (_, i) => i < count);
+---
+<div class="panel-box memcard">
+  <div class="memcard__head mono"><span>Memory card (A)</span><span class="memcard__muted">{pad(count)} / {site.memoryBlocks} blocks</span></div>
+  <div class="memcard__meter" role="img" aria-label={`${count} of ${site.memoryBlocks} blocks used`}>
+    {blocks.map((on) => <span class:list={["memcard__block", { "is-on": on }]}></span>)}
+  </div>
+  <dl class="spec-grid memcard__grid">
+    <dt>PROJECTS</dt><dd>{pad(count)}</dd>
+    <dt>STATUS</dt><dd>{site.status}</dd>
+    <dt>LOCATION</dt><dd>{site.location}</dd>
+  </dl>
+</div>
+<style>
+  .memcard { color: var(--ink-soft); }
+  .memcard__head { display: flex; justify-content: space-between; gap: 8px; }
+  .memcard__muted { color: var(--muted); }
+  .memcard__meter { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; border: 1px solid var(--line); padding: 3px; }
+  .memcard__block { height: 14px; background: var(--desk); }
+  .memcard__block.is-on { background: var(--ink-soft); }
+  .memcard__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
+</style>

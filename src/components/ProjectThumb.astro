@@ -1,0 +1,7 @@
+---
+import IntakeThumb from "./illustrations/IntakeThumb.astro";
+import BoardThumb from "./illustrations/BoardThumb.astro";
+interface Props { thumb: "intake" | "board" }
+const { thumb } = Astro.props;
+---
+{thumb === "intake" ? <IntakeThumb /> : <BoardThumb />}
