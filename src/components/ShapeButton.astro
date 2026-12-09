@@ -1,0 +1,27 @@
+---
+import Glyph from "./Glyph.astro";
+interface Props {
+  href?: string;
+  type?: "button" | "submit";
+  variant?: "primary" | "secondary";
+  glyph?: "tri" | "sq" | "x" | "o";
+  class?: string;
+  [key: string]: unknown;
+}
+const { href, type = "button", variant = "secondary", glyph, class: cls, ...rest } = Astro.props;
+const classes = ["btn", `btn--${variant}`, cls];
+const onDark = variant === "primary";
+---
+{href ? (
+  <a href={href} class:list={classes} {...rest}>
+    <slot />
+    {glyph && <Glyph shape={glyph} onDark={onDark} />}
+    <slot name="after" />
+  </a>
+) : (
+  <button type={type} class:list={classes} {...rest}>
+    <slot />
+    {glyph && <Glyph shape={glyph} onDark={onDark} />}
+    <slot name="after" />
+  </button>
+)}

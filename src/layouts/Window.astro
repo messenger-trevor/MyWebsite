@@ -1,0 +1,257 @@
+---
+import { ClientRouter } from "astro:transitions";
+import "../styles/global.css";
+import { site, nav, type NavId } from "../data/site";
+import Frog from "../components/Frog.astro";
+import Glyph from "../components/Glyph.astro";
+import PsPill from "../components/PsPill.astro";
+
+interface Props {
+  /** Page title; the site name is appended. Omit on the home page. */
+  title?: string;
+  current?: NavId | null;
+  description?: string;
+}
+const { title, current = null, description = site.description } = Astro.props;
+const fullTitle = title ? `${title} · ${site.title}` : `${site.title} · Technical project manager`;
+const currentLabel = nav.find((n) => n.id === current)?.label ?? "File";
+const statusText = `Ready. ${currentLabel}.`;
+---
+<!doctype html>
+<html lang="en" transition:animate="none">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#E0DBD2" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-tight-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <ClientRouter fallback="swap" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="desk">
+      <div class="win" data-win>
+        <div class="win__bar">
+          <span class="win__box" aria-hidden="true"></span>
+          <span class="win__name">TREVOR / OS</span>
+          <button class="win__ctl" type="button" data-win-min aria-label="Minimize window" aria-expanded="true">
+            <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 10H10" stroke="currentColor" stroke-width="2" fill="none" /></svg>
+          </button>
+          <button class="win__ctl" type="button" data-win-max aria-label="Maximize window" aria-pressed="false">
+            <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" stroke="currentColor" stroke-width="1.6" fill="none" /><path d="M1.5 3.5H10.5" stroke="currentColor" stroke-width="2" /></svg>
+          </button>
+          <button class="win__ctl" type="button" data-win-close aria-label="Close window">
+            <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 2L10 10M10 2L2 10" stroke="currentColor" stroke-width="1.8" fill="none" /></svg>
+          </button>
+        </div>
+
+        <div class="win__frame" data-win-frame>
+          <div class="win__content" data-win-content>
+            <header class="site-header">
+              <a class="site-header__name" href="/">TREVOR / MESSENGER</a>
+              <nav class="site-nav" aria-label="Primary">
+                {nav.map((item) => (
+                  <a
+                    href={item.href}
+                    class="site-nav__link"
+                    data-nav={item.id}
+                    aria-current={item.id === current ? "page" : undefined}
+                  >{item.label}</a>
+                ))}
+              </nav>
+            </header>
+
+            <main id="main" class="panel" data-panel tabindex="-1">
+              <div class="panel__content" data-panel-content>
+                <slot />
+              </div>
+            </main>
+
+            <div class="status-bar">
+              <span class="status-bar__text"><span class="status-bar__led" aria-hidden="true"></span><span data-status data-status-default={statusText} aria-live="polite">{statusText}</span></span>
+              <div class="status-bar__keys">
+                <PsPill label="SELECT" href="/work" data-key-select />
+                <PsPill label="BACK" data-key-back />
+                <a class="status-bar__frog" href="/contact" aria-label="Contact"><Frog variant="teal" cell={2} /></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="win__shutdown" data-win-shutdown hidden>
+          <p class="win__shutdown-text">IT’S NOW SAFE TO CLOSE THIS TAB.</p>
+          <button class="btn btn--secondary win__restart" type="button" data-win-restart>
+            Restart <Glyph shape="tri" />
+          </button>
+        </div>
+      </div>
+      <footer class="site-footer mono">© TREVOR MESSENGER</footer>
+    </div>
+
+    <slot name="dialogs" />
+
+    <script>
+      import "../scripts/main";
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .skip-link {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 100;
+    padding: 10px 14px;
+    background: var(--ink-soft);
+    color: var(--paper);
+    font-weight: 600;
+  }
+  .skip-link:focus { top: 12px; color: var(--paper); }
+
+  .desk {
+    min-height: 100vh;
+    padding: calc(24px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) calc(40px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  /* ----- Window ----- */
+  .win {
+    width: 100%;
+    max-width: 1180px;
+    display: flex;
+    flex-direction: column;
+  }
+  .win.is-max { max-width: 100%; }
+
+  .win__bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 6px 6px 14px;
+    background: var(--desk);
+    border: 1px solid var(--line);
+    box-shadow: 5px 5px 0 var(--shadow);
+  }
+  .win__box {
+    width: 12px; height: 12px;
+    border: 1.5px solid var(--ink-soft);
+    background: var(--paper);
+  }
+  .win__name { flex-grow: 1; font-weight: 600; font-size: 14px; letter-spacing: 0.02em; }
+  .win__ctl {
+    width: 32px; height: 28px;
+    padding: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--paper);
+    color: var(--ink-soft);
+    border: 1px solid var(--line-strong);
+    box-shadow: inset -2px -2px 0 var(--shadow);
+  }
+  .win__ctl:hover { filter: brightness(0.95); }
+  .win__ctl:active { transform: translate(1px, 1px); }
+
+  .win__frame {
+    position: relative;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 0;
+    box-shadow: 5px 5px 0 var(--shadow);
+  }
+  .win.is-min .win__frame { display: none; }
+  .win.is-closed .win__frame { display: none; }
+
+  .win__shutdown {
+    padding: 96px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+    background: var(--ink);
+    color: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 0;
+    box-shadow: 5px 5px 0 var(--shadow);
+  }
+  .win__shutdown[hidden] { display: none; }
+  .win__shutdown-text { margin: 0; font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.04em; }
+  .win__restart { border-color: var(--paper); }
+
+  /* ----- Site header ----- */
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--shadow);
+  }
+  .site-header__name {
+    color: var(--ink-strong);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+  }
+  .site-nav { display: flex; flex-wrap: wrap; gap: 4px; }
+  .site-nav__link {
+    min-height: 44px;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+  }
+  .site-nav__link:hover { color: var(--ink-strong); }
+  .site-nav__link[aria-current="page"] { color: var(--ink-strong); border-bottom-color: var(--ink); }
+
+  /* ----- Content panel ----- */
+  .panel { position: relative; display: block; min-height: 560px; outline: none; }
+  .panel.is-animating {
+    background: var(--paper);
+    outline: 1px solid var(--line);
+    box-shadow: 3px 3px 0 var(--shadow);
+    z-index: 1;
+  }
+
+  /* ----- Status bar ----- */
+  .status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 6px 16px;
+    background: var(--desk);
+    border-top: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  .status-bar__text { display: flex; align-items: center; gap: 8px; }
+  .status-bar__led { width: 8px; height: 8px; background: var(--ink-soft); }
+  .status-bar__keys { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .status-bar__frog {
+    min-height: 36px;
+    padding: 0 10px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .site-footer { color: var(--muted); margin: 0; }
+</style>

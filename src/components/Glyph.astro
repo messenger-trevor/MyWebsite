@@ -1,0 +1,22 @@
+---
+// The four shape glyphs (triangle, square, cross, circle). Decorative.
+interface Props {
+  shape: "tri" | "sq" | "x" | "o";
+  size?: number;
+  onDark?: boolean;
+  class?: string;
+}
+const { shape, size = 18, onDark = false, class: cls } = Astro.props;
+const stroke = {
+  tri: onDark ? "var(--teal)" : "var(--teal-ink)",
+  sq: "var(--pink-ink)",
+  x: "var(--blue-ink)",
+  o: onDark ? "var(--coral-on-dark)" : "var(--coral-ink)",
+}[shape];
+---
+<svg class={cls} aria-hidden="true" width={size} height={size} viewBox="0 0 20 20" fill="none" stroke={stroke} stroke-width="2.2">
+  {shape === "tri" && <path d="M10 3L18 17H2Z" stroke-linejoin="round" />}
+  {shape === "sq" && <rect x="3" y="3" width="14" height="14" />}
+  {shape === "x" && <path d="M4 4L16 16M16 4L4 16" />}
+  {shape === "o" && <circle cx="10" cy="10" r="7" />}
+</svg>

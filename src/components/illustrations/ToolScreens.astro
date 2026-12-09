@@ -1,0 +1,119 @@
+---
+// Recreations of the planning tool with SAMPLE DATA ONLY.
+// Never add real company, client, person, repository, domain or ticket names.
+const board = [
+  { name: "Gathering info", count: 12, cards: [["Software tracking system", "Draft", "var(--pink)"], ["Automation tooling research", "Draft", "var(--teal)"], ["Account manager metrics", "Draft", "var(--blue)"]] },
+  { name: "New stories", count: 7, cards: [["Reporting refresh", "Story created", "var(--pink)"], ["Budget dashboard request", "Story created", "var(--blue)"], ["Guide translation project", "Draft", "var(--teal)"]] },
+  { name: "Architect queue", count: 4, cards: [["Profile image storage", "Draft", "var(--blue)"], ["Rating engine research", "Draft", "var(--pink)"], ["Analytics migration", "Story created", "var(--teal)"]] },
+];
+const tag = {
+  FRONTEND: "background:#FBE6EE;border-color:var(--pink);color:#8E3D5C",
+  BACKEND: "background:#E1E8FB;border-color:var(--blue);color:#2E3F8F",
+} as const;
+const transcripts: { title: string; lines: [keyof typeof tag, string][] }[] = [
+  { title: "Reporting refresh", lines: [["FRONTEND", "Add a CSV export to the monthly summary report."], ["FRONTEND", "Show the renewal date on the pending items report."]] },
+  { title: "Budget dashboard request", lines: [["BACKEND", "Add region and team levels to the reporting model."], ["FRONTEND", "Let users filter the dashboard by region and team."]] },
+];
+const history = ["Reporting refresh", "Budget dashboard request"];
+---
+<div class="screens">
+  <div class="screens__grid">
+    <figure class="screen">
+      <div class="inner-window">
+        <div class="inner-window__bar mono screen__bar"><span class="box-square" aria-hidden="true"></span>Planning tool / Board</div>
+        <div class="screen__body">
+          <div class="board">
+            {board.map((col) => (
+              <div class="board__col">
+                <div class="board__head"><span>{col.name}</span><span class="screen__muted">{col.count}</span></div>
+                {col.cards.map(([t, meta, color]) => (
+                  <div class="card"><span>{t}</span><span class="card__meta"><span class="card__stripe" style={`background:${color}`} aria-hidden="true"></span>{meta}</span></div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <figcaption>Board: every story, synced from GitHub and grouped by planning stage.</figcaption>
+    </figure>
+
+    <figure class="screen">
+      <div class="inner-window">
+        <div class="inner-window__bar mono screen__bar"><span class="box-square" aria-hidden="true"></span>Planning tool / Transcripts</div>
+        <div class="screen__body screen__stack">
+          <div class="drop">Drop transcripts or paste notes</div>
+          {transcripts.map((t) => (
+            <div class="item item--summarized">
+              <div class="item__head"><span class="item__title">{t.title}</span><span class="badge badge--ok">SUMMARIZED</span></div>
+              <div class="seg"><span>Upcoming</span><span class="seg__on">Concurrent</span><span>Closed</span></div>
+              {t.lines.map(([k, text]) => (
+                <div class="line"><span class="line__tag" style={tag[k]}>{k}</span><span>{text}</span></div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      <figcaption>Transcripts: meeting notes and emails summarized into frontend and backend work.</figcaption>
+    </figure>
+
+    <figure class="screen">
+      <div class="inner-window">
+        <div class="inner-window__bar mono screen__bar"><span class="box-square" aria-hidden="true"></span>Planning tool / Approval queue</div>
+        <div class="screen__body screen__stack">
+          <div class="note">Approving writes to the shared board. Nothing here has reached GitHub yet.</div>
+          <div class="item">
+            <div class="item__head"><span class="item__title">Partner API update</span><span class="badge">PENDING</span></div>
+            <span class="screen__small">sample-repo · lands in New Stories</span>
+            <div class="item__actions"><span class="fake-btn fake-btn--dark">Approve and create</span><span class="fake-btn">Discard</span></div>
+          </div>
+          <span class="mono screen__small">History</span>
+          {history.map((h) => (
+            <div class="item item--row">
+              <span class="item__col"><span class="item__title">{h}</span><span class="screen__small">Opened as story · edited by me</span></span>
+              <span class="badge">APPLIED</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <figcaption>Approval queue: nothing reaches GitHub until I’ve reviewed and corrected it.</figcaption>
+    </figure>
+  </div>
+  <p class="mono screens__note">Recreated with sample data</p>
+</div>
+<style>
+  .screens { display: flex; flex-direction: column; gap: 10px; }
+  .screens__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; }
+  .screens__note { margin: 0; font-size: 11px; color: var(--muted); }
+  .screen { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .screen figcaption { font-size: 13px; line-height: 1.45; color: var(--ink-soft); }
+  .screen__bar { font-size: 11px; font-weight: 400; padding: 5px 10px; }
+  .screen__body { padding: 10px; font-size: 12px; line-height: 1.35; color: var(--ink); overflow-x: auto; }
+  .screen__stack { display: flex; flex-direction: column; gap: 8px; }
+  .screen__stack > * { min-width: 260px; }
+  .screen__muted { font-family: var(--font-mono); color: var(--muted); }
+  .screen__small { font-size: 10px; color: var(--muted); }
+  .board { display: grid; grid-template-columns: repeat(3, minmax(88px, 1fr)); gap: 8px; min-width: 300px; }
+  .board__col { background: var(--desk); padding: 6px; display: flex; flex-direction: column; gap: 6px; }
+  .board__head { display: flex; justify-content: space-between; gap: 4px; font-weight: 600; font-size: 11px; }
+  .card { background: var(--white); border: 1px solid var(--shadow); padding: 6px; display: flex; flex-direction: column; gap: 5px; }
+  .card__meta { display: flex; align-items: center; gap: 5px; font-size: 10px; color: var(--muted); }
+  .card__stripe { width: 14px; height: 4px; }
+  .drop { border: 1px dashed var(--line); padding: 8px; text-align: center; color: var(--muted); font-size: 11px; }
+  .item { background: var(--white); border: 1px solid var(--shadow); padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+  .item--summarized { border-left: 3px solid var(--teal-ink); }
+  .item--row { flex-direction: row; justify-content: space-between; align-items: center; }
+  .item__col { display: flex; flex-direction: column; gap: 2px; }
+  .item__head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .item__title { font-weight: 600; }
+  .item__actions { display: flex; gap: 6px; }
+  .badge { font-family: var(--font-mono); font-size: 9px; padding: 2px 6px; border: 1px solid var(--line); color: var(--muted); }
+  .badge--ok { background: #E3F3EC; border-color: var(--teal); color: #2F6E5C; }
+  .seg { display: flex; font-size: 10px; border: 1px solid var(--line); width: fit-content; }
+  .seg span { padding: 2px 6px; color: var(--muted); }
+  .seg .seg__on { background: var(--ink-soft); color: var(--paper); }
+  .line { display: flex; gap: 6px; align-items: baseline; }
+  .line__tag { flex-shrink: 0; font-family: var(--font-mono); font-size: 9px; padding: 1px 5px; border: 1px solid; }
+  .note { padding: 6px 8px; background: #F7F4EE; border: 1px solid var(--shadow); font-size: 11px; }
+  .fake-btn { padding: 4px 8px; border: 1px solid var(--line-strong); font-size: 11px; }
+  .fake-btn--dark { background: var(--ink-soft); color: var(--paper); border-color: var(--ink-soft); }
+</style>

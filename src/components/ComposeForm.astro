@@ -1,0 +1,78 @@
+---
+import { site } from "../data/site";
+import Frog from "./Frog.astro";
+import Glyph from "./Glyph.astro";
+---
+<div class="inner-window compose" data-compose>
+  <div class="inner-window__bar"><span class="box-square" aria-hidden="true"></span>Compose</div>
+
+  <form class="compose__form" method="post" action={site.formEndpoint || undefined} novalidate data-compose-form data-endpoint={site.formEndpoint}>
+    <div class="compose__row">
+      <div class="field">
+        <label class="mono field__label" for="c-name">Name</label>
+        <input class="field__input" id="c-name" name="name" type="text" autocomplete="name" required aria-describedby="c-name-err" />
+        <p class="field__error mono" id="c-name-err" data-error-for="name" hidden></p>
+      </div>
+      <div class="field">
+        <label class="mono field__label" for="c-email">Email</label>
+        <input class="field__input" id="c-email" name="email" type="email" autocomplete="email" required aria-describedby="c-email-err" />
+        <p class="field__error mono" id="c-email-err" data-error-for="email" hidden></p>
+      </div>
+    </div>
+    <div class="field">
+      <label class="mono field__label" for="c-message">Message</label>
+      <textarea class="field__input field__input--area" id="c-message" name="message" rows="6" required aria-describedby="c-message-err"></textarea>
+      <p class="field__error mono" id="c-message-err" data-error-for="message" hidden></p>
+    </div>
+    <p class="compose__failed mono" data-compose-failed hidden>
+      Save failed. Try again, or message me on <a href={site.linkedin}>LinkedIn</a>.
+    </p>
+    <div class="compose__actions">
+      <button class="btn btn--primary compose__send" type="submit" data-compose-send>
+        <span data-compose-send-label>Save &amp; send</span>
+        <span class="eat" data-eat>
+          <span class="eat__circle" data-eat-circle><Glyph shape="o" onDark /></span>
+          <span class="eat__frog" data-eat-frog><Frog variant="red" cell={2} flip watch /></span>
+          <span class="eat__tongue" data-eat-tongue aria-hidden="true"></span>
+        </span>
+      </button>
+    </div>
+  </form>
+
+  <div class="compose__sent" data-compose-sent hidden tabindex="-1">
+    <Frog variant="red" cell={4} />
+    <p class="mono compose__sent-text">Message saved. I’ll reply soon.</p>
+    <button class="btn btn--secondary compose__ok" type="button" data-compose-ok>OK</button>
+  </div>
+</div>
+<style>
+  .compose__form { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .compose__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field__label { color: var(--ink); }
+  .field__input {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--line-strong);
+    background: var(--white);
+    font-size: 15px;
+    box-shadow: inset 2px 2px 0 var(--desk);
+    border-radius: 0;
+  }
+  .field__input--area { padding: 10px 12px; resize: vertical; }
+  .field__input[aria-invalid="true"] { border-color: var(--coral-ink); }
+  .field__error { margin: 0; color: #A33A3A; font-size: 11px; }
+  .compose__failed { margin: 0; color: #A33A3A; font-size: 12px; }
+  .compose__actions { display: flex; justify-content: flex-end; }
+  .compose__send { min-width: 200px; }
+
+  .eat { position: relative; display: flex; align-items: center; gap: 10px; }
+  .eat__circle, .eat__frog { display: flex; }
+  .eat__tongue { position: absolute; right: 32px; top: 12px; width: 0; height: 4px; background: var(--pink); }
+  .eat.is-eaten .eat__circle { display: none; }
+
+  .compose__sent { padding: 48px 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; outline: none; }
+  .compose__sent[hidden] { display: none; }
+  .compose__sent-text { margin: 0; font-size: 14px; color: var(--ink); }
+  .compose__ok { min-width: 120px; justify-content: center; }
+</style>

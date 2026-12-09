@@ -1,21 +1,39 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import Header from "../components/Header.astro";
-import Hero from "../components/Hero.astro";
-import About from "../components/About.astro";
-import Projects from "../components/Projects.astro";
-import Contact from "../components/Contact.astro";
-import Footer from "../components/Footer.astro";
-import { site } from "../data/site";
+import Window from "../layouts/Window.astro";
+import Frog from "../components/Frog.astro";
+import ShapeButton from "../components/ShapeButton.astro";
+import MemoryCard from "../components/MemoryCard.astro";
+import HeroArch from "../components/illustrations/HeroArch.astro";
 ---
-
-<Layout title={site.name} description={site.description}>
-  <Header />
-  <main id="top">
-    <Hero />
-    <About />
-    <Projects />
-    <Contact />
-  </main>
-  <Footer />
-</Layout>
+<Window current="home">
+  <div class="home">
+    <div class="home__main">
+      <h1 class="display home__title">Continue from<br />last save.</h1>
+      <div class="home__frogs" aria-hidden="true">
+        <Frog variant="teal" cell={4} />
+        <Frog variant="pink" cell={4} />
+        <Frog variant="blue" cell={4} />
+        <Frog variant="red" cell={4} />
+      </div>
+      <p class="home__intro">Technical project manager and former full-stack engineer. I keep complex projects moving and the people inside them talking.</p>
+      <div class="btn-row">
+        <ShapeButton href="/work" variant="primary" glyph="o">Load work</ShapeButton>
+        <ShapeButton href="/about" variant="secondary" glyph="x">About me</ShapeButton>
+      </div>
+    </div>
+    <div class="home__side">
+      <MemoryCard />
+      <div class="home__art" aria-hidden="true"><HeroArch /></div>
+    </div>
+  </div>
+</Window>
+<style>
+  .home { display: flex; flex-wrap: wrap; gap: 32px; padding: 48px 32px 40px; }
+  .home__main { flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  .home__side { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .home__title { font-size: clamp(52px, 8vw, 104px); line-height: 0.92; letter-spacing: -0.045em; }
+  .home__frogs { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px; }
+  .home__intro { margin: 0; max-width: 460px; font-size: 17px; line-height: 1.55; color: var(--ink-soft); }
+  .home__art { height: 260px; border: 1px solid var(--shadow); background: var(--stage); overflow: hidden; }
+  @media (max-width: 560px) { .home { padding: 32px 18px; } }
+</style>

@@ -1,0 +1,52 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import Window from "../../layouts/Window.astro";
+import ShapeButton from "../../components/ShapeButton.astro";
+import IntakeFlow from "../../components/illustrations/IntakeFlow.astro";
+import ToolScreens from "../../components/illustrations/ToolScreens.astro";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+interface Props { project: CollectionEntry<"projects"> }
+const { project } = Astro.props;
+const d = project.data;
+const columns = [
+  { label: "The problem", text: d.problem },
+  { label: "What I did", text: d.did },
+  { label: "The result", text: d.result },
+];
+---
+<Window title={d.title} current="work" description={d.summary}>
+  <article class="case page-pad">
+    <header class="case__head">
+      <p class="mono case__kicker">Case study · {d.tag}</p>
+      <h1 class="display case__title">{d.title}</h1>
+    </header>
+    <div class="case__cols">
+      {columns.map((c) => (
+        <section class="case__col">
+          <h2 class="mono case__label">{c.label}</h2>
+          <p class="case__text">{c.text}</p>
+        </section>
+      ))}
+    </div>
+    {d.visual === "intake-flow" && <IntakeFlow />}
+    {d.visual === "tool-screens" && <ToolScreens />}
+    <div class="btn-row">
+      <ShapeButton href={`/work#${project.id}`} variant="secondary" glyph="x">Summary</ShapeButton>
+      <ShapeButton href="/work" variant="secondary" glyph="x">Close</ShapeButton>
+    </div>
+  </article>
+</Window>
+<style>
+  .case { display: flex; flex-direction: column; gap: 28px; }
+  .case__head { display: flex; flex-direction: column; gap: 8px; }
+  .case__kicker { margin: 0; color: var(--muted); }
+  .case__title { font-size: clamp(30px, 4vw, 44px); letter-spacing: -0.035em; line-height: 1.02; }
+  .case__cols { display: flex; flex-wrap: wrap; gap: 20px 28px; }
+  .case__col { flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 8px; border-top: 2px solid var(--ink-soft); padding-top: 10px; }
+  .case__label { margin: 0; font-weight: 400; color: var(--muted); }
+  .case__text { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-soft); max-width: 62ch; }
+</style>

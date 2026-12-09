@@ -1,0 +1,57 @@
+---
+import { getCollection } from "astro:content";
+import Window from "../../layouts/Window.astro";
+import SaveFileCard from "../../components/SaveFileCard.astro";
+import EmptySlot from "../../components/EmptySlot.astro";
+import Dialog from "../../components/Dialog.astro";
+import ProjectThumb from "../../components/ProjectThumb.astro";
+import SpecsList from "../../components/SpecsList.astro";
+import ShapeButton from "../../components/ShapeButton.astro";
+import { site } from "../../data/site";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const empty = Array.from({ length: Math.max(0, site.workSlots - projects.length) }, (_, i) => projects.length + i + 1);
+---
+<Window title="Work" current="work">
+  <div class="page-pad">
+    <div class="page-head">
+      <h1 class="display page-title">Saved work</h1>
+      <span class="mono work__hint">Select a file to load</span>
+    </div>
+    <div class="work__grid">
+      {projects.map((p) => <SaveFileCard project={p} />)}
+      {empty.map((n) => <EmptySlot n={n} />)}
+    </div>
+  </div>
+
+  <Fragment slot="dialogs">
+    {projects.map((p) => (
+      <Dialog id={`dlg-${p.id}`} title={p.data.file} label={p.data.title} status={`Loaded ${p.data.file}`}>
+        <div class="sum">
+          <div class="sum__art" aria-hidden="true"><ProjectThumb thumb={p.data.thumb} /></div>
+          <div class="sum__body">
+            <h2 class="display sum__title">{p.data.title}</h2>
+            <p class="sum__text">{p.data.summary}</p>
+            <SpecsList specs={p.data.specs} class="sum__specs" />
+            <div class="btn-row">
+              <ShapeButton href={`/work/${p.id}`} variant="primary" glyph="o" data-dialog-follow>Case study</ShapeButton>
+              <ShapeButton variant="secondary" glyph="x" data-dialog-close>Back</ShapeButton>
+            </div>
+          </div>
+        </div>
+      </Dialog>
+    ))}
+  </Fragment>
+</Window>
+<style>
+  .work__hint { color: var(--muted); }
+  .work__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 16px; }
+</style>
+<style is:global>
+  .sum { display: flex; flex-wrap: wrap; }
+  .sum__art { flex: 1 1 280px; min-height: 240px; border-right: 1px solid var(--shadow); background: var(--stage); display: flex; align-items: center; }
+  .sum__body { flex: 999 1 320px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .sum__title { font-size: 32px; letter-spacing: -0.03em; line-height: 1.05; }
+  .sum__text { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+  .sum__specs { border-top: 1px solid var(--shadow); padding-top: 12px; }
+</style>

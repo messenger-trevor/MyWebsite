@@ -1,0 +1,41 @@
+---
+import Window from "../layouts/Window.astro";
+import SpecsList from "../components/SpecsList.astro";
+import ShapeButton from "../components/ShapeButton.astro";
+import { about } from "../data/site";
+---
+<Window title="About" current="about">
+  <div class="about page-pad">
+    <div class="inner-window about__profile">
+      <div class="inner-window__bar"><span class="box-square" aria-hidden="true"></span>Profile.txt</div>
+      <div class="about__body">
+        <h1 class="display about__title">{about.heading[0]}<br />{about.heading[1]}</h1>
+        {about.paragraphs.map((p) => <p class="about__text">{p}</p>)}
+      </div>
+    </div>
+    <div class="about__side">
+      <div class="panel-box">
+        <h2 class="mono about__label">System specs</h2>
+        <SpecsList specs={about.specs} />
+      </div>
+      <div class="panel-box">
+        <h2 class="mono about__label">Toolkit</h2>
+        <ul class="toolkit">
+          {about.toolkit.map((t) => <li class="toolkit__chip">{t}</li>)}
+        </ul>
+      </div>
+      <ShapeButton href="/contact" variant="primary" glyph="tri">Get in touch</ShapeButton>
+    </div>
+  </div>
+</Window>
+<style>
+  .about { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .about__profile { flex: 999 1 420px; }
+  .about__body { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .about__title { font-size: clamp(32px, 4.5vw, 48px); letter-spacing: -0.04em; line-height: 1; }
+  .about__text { margin: 0; font-size: 16px; line-height: 1.6; color: var(--ink-soft); max-width: 68ch; }
+  .about__side { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .about__label { margin: 0; font-weight: 400; color: var(--ink-soft); }
+  .toolkit { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .toolkit__chip { padding: 6px 10px; border: 1px solid var(--line); background: var(--desk); font-size: 13px; }
+</style>
